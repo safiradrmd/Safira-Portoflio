@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safira Dwita Ramadhani — Portfolio</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Custom Tokens: Pastel Pink & Pastel Blue Mermaidcore -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            pastel: {
+              blush: '#FFF9FB',
+              ice: '#F0F8FF',
+              pink: '#FF8FAB',
+              pinkSoft: '#FFC2D1',
+              pinkMist: '#FCEAF3',
+              blue: '#8ECAE6',
+              blueSoft: '#BDE0FE',
+              blueSky: '#A2D2FF',
+              blueMist: '#E8F4FF',
+              navy: '#1E293B',
+              slate: '#475569',
+            }
+          },
+          animation: {
+            'float-slow': 'floatSlow 7s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 5s ease-in-out infinite',
+            'bubble-rise': 'bubbleRise 14s linear infinite',
+            'cursor-blink': 'cursorBlink 0.9s steps(2, start) infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-12px) rotate(1deg)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.55', transform: 'scale(1)' },
+              '50%': { opacity: '0.85', transform: 'scale(1.05)' },
+            },
+            bubbleRise: {
+              '0%': { transform: 'translateY(100vh) scale(0.6)', opacity: '0' },
+              '15%': { opacity: '0.65' },
+              '85%': { opacity: '0.45' },
+              '100%': { transform: 'translateY(-15vh) scale(1.15)', opacity: '0' },
+            },
+            cursorBlink: {
+              '0%, 100%': { opacity: '1' },
+              '50%': { opacity: '0' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #FFF9FB;
+      --bg-card: rgba(255, 255, 255, 0.8);
+      --text-primary: #1E293B;
+      --text-secondary: #475569;
+      --edu-card-bg: #E8F4FF;
+      --interest-card-bg: #FCEAF3;
+    }
+
+    html.dark {
+      --bg-primary: #081222;
+      --bg-card: rgba(13, 27, 48, 0.76);
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --edu-card-bg: rgba(14, 42, 71, 0.72);
+      --interest-card-bg: rgba(54, 24, 48, 0.65);
+    }
+
+    body {
+      background: linear-gradient(135deg, #FFF9FB 0%, #F0F8FF 48%, #FFF5F8 100%);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background 0.45s ease, color 0.35s ease;
+    }
+
+    html.dark body {
+      background: linear-gradient(135deg, #081222 0%, #0D1B30 50%, #14122B 100%);
+    }
+
+    /* Mother-of-Pearl Glassmorphism Card */
+    .pearl-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 194, 209, 0.55);
+      box-shadow: 0 10px 30px -10px rgba(162, 210, 255, 0.32), 0 4px 16px -6px rgba(255, 143, 171, 0.18);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease;
+    }
+
+    html.dark .pearl-card {
+      border-color: rgba(125, 211, 252, 0.22);
+      box-shadow: 0 14px 36px -12px rgba(2, 8, 23, 0.8), 0 4px 20px -6px rgba(255, 143, 171, 0.14);
+    }
+
+    .pearl-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(255, 143, 171, 0.65), rgba(162, 210, 255, 0.7), rgba(252, 234, 243, 0.5));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Keep the pearl outline from scrolling over content inside the modal. */
+    .modal-panel::before {
+      display: none;
+    }
+
+    html.dark .pearl-card::before {
+      background: linear-gradient(135deg, rgba(255, 143, 171, 0.42), rgba(125, 211, 252, 0.42), rgba(192, 132, 252, 0.28));
+    }
+
+    /* Diagonal Iridescent Shimmer on Hover */
+    .pearl-shimmer::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -120%;
+      width: 80%;
+      height: 200%;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 194, 209, 0.32) 45%,
+        rgba(189, 224, 254, 0.38) 55%,
+        transparent 80%
+      );
+      transform: rotate(22deg);
+      transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .pearl-shimmer:hover::after {
+      left: 150%;
+    }
+
+    .pearl-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px -14px rgba(255, 143, 171, 0.3), 0 12px 28px -12px rgba(142, 202, 230, 0.35);
+    }
+
+    html.dark .pearl-card:hover {
+      box-shadow: 0 22px 44px -12px rgba(255, 143, 171, 0.22), 0 12px 30px -10px rgba(56, 189, 248, 0.24);
+    }
+
+    /* Mermaid Pastel Gradient Text */
+    .text-mermaid-gradient {
+      background: linear-gradient(120deg, #F4608B 0%, #C77DFF 48%, #3A9BDC 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    html.dark .text-mermaid-gradient {
+      background: linear-gradient(120deg, #FF9EBB 0%, #D8B4FE 48%, #7DD3FC 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Mermaid Iridescent Button */
+    .btn-mermaid {
+      background: linear-gradient(135deg, #FF8FAB 0%, #F472B6 48%, #7CC6FE 100%);
+      background-size: 200% auto;
+      color: #ffffff;
+      transition: background-position 0.45s ease, transform 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-mermaid:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -6px rgba(255, 143, 171, 0.55);
+    }
+
+    /* Underwater Pastel Caustics */
+    .ocean-caustics {
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(189, 224, 254, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 84% 18%, rgba(255, 194, 209, 0.52) 0%, transparent 48%),
+        radial-gradient(circle at 50% 82%, rgba(162, 210, 255, 0.38) 0%, transparent 52%);
+    }
+
+    html.dark .ocean-caustics {
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 84% 18%, rgba(255, 143, 171, 0.16) 0%, transparent 50%),
+        radial-gradient(circle at 50% 82%, rgba(168, 85, 247, 0.12) 0%, transparent 55%);
+    }
+
+    /* Animated Shimmering Underwater Sunbeams / Caustic Rays */
+    @keyframes causticSway {
+      0%, 100% {
+        transform: rotate(-14deg) translateX(-3%) scaleY(1);
+        opacity: 0.45;
+      }
+      50% {
+        transform: rotate(-10deg) translateX(4%) scaleY(1.06);
+        opacity: 0.72;
+      }
+    }
+
+    .caustic-ray-layer {
+      position: fixed;
+      top: -25%;
+      left: -10%;
+      width: 120%;
+      height: 75%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        conic-gradient(
+          from 165deg at 35% 0%,
+          transparent 0deg,
+          rgba(189, 224, 254, 0.34) 12deg,
+          transparent 24deg,
+          rgba(255, 194, 209, 0.28) 36deg,
+          transparent 48deg,
+          rgba(162, 210, 255, 0.3) 62deg,
+          transparent 78deg
+        );
+      filter: blur(28px);
+      animation: causticSway 13s ease-in-out infinite;
+    }
+
+    html.dark .caustic-ray-layer {
+      background:
+        conic-gradient(
+          from 165deg at 35% 0%,
+          transparent 0deg,
+          rgba(56, 189, 248, 0.14) 12deg,
+          transparent 24deg,
+          rgba(255, 143, 171, 0.12) 36deg,
+          transparent 48deg,
+          rgba(168, 85, 247, 0.13) 62deg,
+          transparent 78deg
+        );
+    }
+
+    /* Tactile Mouse-Follow Iridescent Spotlight on Glass Cards */
+    .pearl-spotlight {
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    .pearl-spotlight-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(
+        420px circle at var(--mouse-x) var(--mouse-y),
+        rgba(255, 194, 209, 0.28),
+        rgba(189, 224, 254, 0.24) 42%,
+        transparent 72%
+      );
+      z-index: 1;
+    }
+
+    html.dark .pearl-spotlight-glow {
+      background: radial-gradient(
+        420px circle at var(--mouse-x) var(--mouse-y),
+        rgba(255, 143, 171, 0.18),
+        rgba(56, 189, 248, 0.16) 42%,
+        transparent 72%
+      );
+    }
+
+    .pearl-spotlight:hover .pearl-spotlight-glow {
+      opacity: 1;
+    }
+
+    /* Multi-layered Rotating Iridescent Aura Ring */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .animate-spin-slow {
+      animation: spinSlow 24s linear infinite;
+    }
+
+    /* Organic Pearl Photo Frame */
+    .mermaid-photo-frame {
+      border-radius: 38% 62% 55% 45% / 44% 40% 60% 56%;
+      background: linear-gradient(135deg, #FFC2D1 0%, #BDE0FE 50%, #FCEAF3 100%);
+      padding: 6px;
+      box-shadow: 0 20px 45px -12px rgba(255, 143, 171, 0.38), 0 12px 30px -10px rgba(142, 202, 230, 0.4);
+    }
+
+    html.dark .mermaid-photo-frame {
+      background: linear-gradient(135deg, rgba(255, 143, 171, 0.7) 0%, rgba(125, 211, 252, 0.7) 50%, rgba(192, 132, 252, 0.65) 100%);
+      box-shadow: 0 22px 48px -12px rgba(255, 143, 171, 0.25), 0 14px 34px -10px rgba(56, 189, 248, 0.28);
+    }
+
+    .mermaid-photo-inner {
+      border-radius: 36% 64% 53% 47% / 42% 38% 62% 58%;
+      overflow: hidden;
+    }
+
+    /* About Me Iridescent Pearl Frame & Scroll Reveal */
+    .about-pearl-frame {
+      background: linear-gradient(135deg, #FCEAF3 0%, #EDE9FE 48%, #E8F4FF 100%);
+      box-shadow: 0 22px 45px -14px rgba(167, 139, 250, 0.25), 0 12px 30px -12px rgba(255, 143, 171, 0.28);
+    }
+
+    html.dark .about-pearl-frame {
+      background: linear-gradient(135deg, rgba(54, 24, 48, 0.75) 0%, rgba(30, 27, 75, 0.75) 48%, rgba(14, 42, 71, 0.75) 100%);
+      box-shadow: 0 22px 45px -14px rgba(2, 8, 23, 0.7), 0 12px 30px -12px rgba(125, 211, 252, 0.2);
+    }
+
+    .pearl-orb-deco {
+      background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, #FCEAF3 55%, #E8F4FF 100%);
+      box-shadow: inset -2px -2px 6px rgba(167, 139, 250, 0.25), 0 6px 14px rgba(142, 202, 230, 0.3);
+    }
+
+    html.dark .pearl-orb-deco {
+      background: radial-gradient(circle at 32% 30%, #F8FAFC 0%, #F472B6 55%, #38BDF8 100%);
+      box-shadow: inset -2px -2px 6px rgba(15, 23, 42, 0.5), 0 0 14px rgba(125, 211, 252, 0.45);
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF9FB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #FF8FAB, #A2D2FF);
+      border-radius: 9999px;
+    }
+
+    /* 3D Flip Animation for Icon-Only Light/Dark Theme Toggle */
+    .theme-flip-scene {
+      perspective: 600px;
+    }
+    .theme-flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    html.dark .theme-flip-card {
+      transform: rotateY(180deg);
+    }
+    .theme-flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: inherit;
+    }
+    .theme-flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Active Navigation Pearl Dot ("Buletan") */
+    .nav-pearl-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 9999px;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-pearl-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #FF8FAB 0%, #7CC6FE 100%);
+      box-shadow: 0 0 10px rgba(255, 143, 171, 0.75), 0 0 14px rgba(124, 198, 254, 0.65);
+      transform: scale(0);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+    }
+    .nav-pearl-link.is-active {
+      background: rgba(255, 255, 255, 0.92);
+      color: #DB2777;
+      box-shadow: 0 4px 14px -4px rgba(255, 143, 171, 0.35), 0 2px 8px -2px rgba(162, 210, 255, 0.35);
+      border: 1px solid rgba(255, 194, 209, 0.7);
+    }
+    .nav-pearl-link.is-active .nav-pearl-dot {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    /* Deep Ocean Bioluminescence Dark Mode Overrides */
+    html.dark body {
+      background: linear-gradient(135deg, #071120 0%, #0C1B33 50%, #12152E 100%);
+      color: #F1F5F9;
+    }
+    html.dark ::-webkit-scrollbar-track {
+      background: #071120;
+    }
+    html.dark header {
+      background: rgba(9, 20, 38, 0.78);
+      border-color: rgba(142, 202, 230, 0.22);
+    }
+    html.dark .pearl-card {
+      background: rgba(15, 29, 52, 0.76);
+      border-color: rgba(142, 202, 230, 0.26);
+      box-shadow: 0 12px 32px -10px rgba(2, 8, 23, 0.65), 0 4px 18px -6px rgba(255, 143, 171, 0.14);
+    }
+    html.dark .nav-pearl-link.is-active {
+      background: rgba(23, 42, 74, 0.92);
+      color: #FFC2D1;
+      border-color: rgba(142, 202, 230, 0.4);
+      box-shadow: 0 4px 16px -4px rgba(142, 202, 230, 0.32);
+    }
+    html.dark .text-slate-800 { color: #F8FAFC !important; }
+    html.dark .text-slate-700 { color: #E2E8F0 !important; }
+    html.dark .text-slate-600 { color: #CBD5E1 !important; }
+    html.dark .text-slate-500 { color: #94A3B8 !important; }
+    html.dark .bg-white\/95,
+    html.dark .bg-white\/90,
+    html.dark .bg-white\/85,
+    html.dark .bg-white\/80,
+    html.dark .bg-white\/75,
+    html.dark .bg-white {
+      background-color: rgba(17, 34, 62, 0.85) !important;
+    }
+    html.dark [style*="background-color: #E8F4FF"] {
+      background-color: rgba(18, 44, 78, 0.82) !important;
+      border-color: rgba(125, 211, 252, 0.3) !important;
+    }
+    html.dark [style*="background-color: #FCEAF3"] {
+      background-color: rgba(56, 26, 54, 0.78) !important;
+      border-color: rgba(244, 114, 182, 0.3) !important;
+    }
+
+    /* Ambient Bubble Particle */
+    .pearl-bubble {
+      position: fixed;
+      bottom: -40px;
+      border-radius: 9999px;
+      pointer-events: none;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95), rgba(255, 194, 209, 0.55) 55%, rgba(162, 210, 255, 0.45) 100%);
+      box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.85), 0 0 12px rgba(162, 210, 255, 0.35);
+      z-index: 1;
+    }
+
+    html.dark .pearl-bubble {
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85), rgba(255, 143, 171, 0.38) 55%, rgba(56, 189, 248, 0.35) 100%);
+      box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.45), 0 0 14px rgba(56, 189, 248, 0.35);
+    }
+
+    /* Graceful Swimming Mermaid Background Animation */
+    .swimming-mermaid-lane {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .swimming-mermaid-wrapper {
+      position: absolute;
+      left: -260px;
+      will-change: transform, opacity;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 20px rgba(255, 143, 171, 0.25)) drop-shadow(0 4px 14px rgba(142, 202, 230, 0.28));
+    }
+
+    html.dark .swimming-mermaid-wrapper {
+      filter: drop-shadow(0 0 18px rgba(255, 143, 171, 0.32)) drop-shadow(0 0 24px rgba(56, 189, 248, 0.28));
+    }
+
+    @keyframes swimLeftToRight {
+      0% {
+        transform: translate3d(-240px, 14px, 0) rotate(-3deg);
+        opacity: 0;
+      }
+      8% {
+        opacity: 0.42;
+      }
+      25% {
+        transform: translate3d(24vw, -18px, 0) rotate(2deg);
+      }
+      50% {
+        transform: translate3d(52vw, 12px, 0) rotate(-2deg);
+      }
+      75% {
+        transform: translate3d(80vw, -16px, 0) rotate(2deg);
+      }
+      92% {
+        opacity: 0.42;
+      }
+      100% {
+        transform: translate3d(calc(100vw + 240px), 8px, 0) rotate(-1deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes swimRightToLeft {
+      0% {
+        transform: translate3d(calc(100vw + 240px), -12px, 0) scaleX(-1) rotate(-3deg);
+        opacity: 0;
+      }
+      8% {
+        opacity: 0.38;
+      }
+      25% {
+        transform: translate3d(76vw, 16px, 0) scaleX(-1) rotate(2deg);
+      }
+      50% {
+        transform: translate3d(48vw, -14px, 0) scaleX(-1) rotate(-2deg);
+      }
+      75% {
+        transform: translate3d(20vw, 15px, 0) scaleX(-1) rotate(2deg);
+      }
+      92% {
+        opacity: 0.38;
+      }
+      100% {
+        transform: translate3d(-240px, -8px, 0) scaleX(-1) rotate(-1deg);
+        opacity: 0;
+      }
+    }
+
+    .mermaid-swim-ltr {
+      animation: swimLeftToRight 34s ease-in-out infinite;
+    }
+
+    .mermaid-swim-rtl {
+      animation: swimRightToLeft 42s ease-in-out 16s infinite;
+    }
+
+    @keyframes tailUndulate {
+      0%, 100% {
+        transform: rotate(-7deg) translateY(0px);
+      }
+      50% {
+        transform: rotate(8deg) translateY(-2px);
+      }
+    }
+
+    @keyframes finFlutter {
+      0%, 100% {
+        transform: rotate(-11deg) scaleY(0.95);
+      }
+      50% {
+        transform: rotate(12deg) scaleY(1.05);
+      }
+    }
+
+    @keyframes hairFlow {
+      0%, 100% {
+        transform: rotate(-4deg) skewX(0deg);
+      }
+      50% {
+        transform: rotate(5deg) skewX(-3deg);
+      }
+    }
+
+    @keyframes trailSparkle {
+      0% {
+        transform: translate(0, 0) scale(0.4);
+        opacity: 0;
+      }
+      30% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate(-36px, -22px) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .mermaid-tail-group {
+      transform-origin: 112px 62px;
+      animation: tailUndulate 2.6s ease-in-out infinite;
+    }
+
+    .mermaid-fin-group {
+      transform-origin: 54px 66px;
+      animation: finFlutter 2.6s ease-in-out 0.25s infinite;
+    }
+
+    .mermaid-hair-group {
+      transform-origin: 152px 38px;
+      animation: hairFlow 3.2s ease-in-out infinite;
+    }
+
+    .mermaid-trail-dot-1 {
+      animation: trailSparkle 2.8s ease-out infinite;
+    }
+    .mermaid-trail-dot-2 {
+      animation: trailSparkle 3.4s ease-out 0.9s infinite;
+    }
+    .mermaid-trail-dot-3 {
+      animation: trailSparkle 3s ease-out 1.7s infinite;
+    }
+  </style>
+
+  <!-- Prevent Theme Flash on Load -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('safira-portfolio-theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="antialiased selection:bg-pastel-pink selection:text-white">
+
+  <!-- Shimmering Underwater Caustics Light Beams -->
+  <div aria-hidden="true" class="caustic-ray-layer"></div>
+
+  <!-- Bioluminescent Pastel Cursor Glow (Desktop) -->
+  <div id="cursor-glow" class="pointer-events-none fixed top-0 left-0 w-96 h-96 rounded-full opacity-0 md:opacity-75 transition-opacity duration-300 z-0"
+       style="background: radial-gradient(circle, rgba(255,194,209,0.38) 0%, rgba(189,224,254,0.32) 45%, transparent 72%); transform: translate(-50%, -50%);">
+  </div>
+
+  <!-- Ambient Floating Pearl Bubbles -->
+  <div id="bubble-container" aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+  <!-- Translucent Swimming Mermaid Silhouette Layer (Non-Intrusive Background) -->
+  <div aria-hidden="true" class="swimming-mermaid-lane">
+    <!-- Mermaid 1: Glides smoothly Left-to-Right in upper-mid viewport -->
+    <div class="swimming-mermaid-wrapper mermaid-swim-ltr top-[22%] sm:top-[24%]">
+      <svg width="210" height="110" viewBox="0 0 220 115" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-40 sm:w-52 h-auto">
+        <defs>
+          <linearGradient id="mermaidBodyGrad1" x1="20" y1="30" x2="195" y2="75" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8ECAE6" stop-opacity="0.75" />
+            <stop offset="52%" stop-color="#C77DFF" stop-opacity="0.65" />
+            <stop offset="100%" stop-color="#FF8FAB" stop-opacity="0.82" />
+          </linearGradient>
+          <linearGradient id="mermaidFinGrad1" x1="8" y1="45" x2="62" y2="85" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#BDE0FE" stop-opacity="0.88" />
+            <stop offset="100%" stop-color="#FFAFCC" stop-opacity="0.82" />
+          </linearGradient>
+          <linearGradient id="mermaidHairGrad1" x1="95" y1="18" x2="165" y2="54" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFC2D1" stop-opacity="0.8" />
+            <stop offset="100%" stop-color="#A2D2FF" stop-opacity="0.7" />
+          </linearGradient>
+        </defs>
+
+        <!-- Sparkling Bubble Trail behind Fin -->
+        <circle cx="24" cy="54" r="3" fill="#FFC2D1" class="mermaid-trail-dot-1" />
+        <circle cx="14" cy="68" r="2.2" fill="#BDE0FE" class="mermaid-trail-dot-2" />
+        <circle cx="32" cy="76" r="2.6" fill="#FFFFFF" class="mermaid-trail-dot-3" />
+
+        <!-- Undulating Tail & Caudal Fin -->
+        <g class="mermaid-tail-group">
+          <path d="M114 55C96 54 78 60 54 66C77 71 96 71 114 66Z" fill="url(#mermaidBodyGrad1)" />
+          <g class="mermaid-fin-group">
+            <path d="M55 66C39 51 22 46 12 52C22 59 31 64 42 66C30 69 20 75 13 84C25 87 41 79 55 66Z" fill="url(#mermaidFinGrad1)" />
+          </g>
+        </g>
+
+        <!-- Flowing Mermaid Hair -->
+        <g class="mermaid-hair-group">
+          <path d="M153 33C139 24 117 25 101 35C114 35 125 36 135 41C122 42 110 45 103 50C119 51 136 47 150 42Z" fill="url(#mermaidHairGrad1)" />
+        </g>
+
+        <!-- Graceful Torso, Head & Outstretched Arms -->
+        <path d="M113 55C126 53 139 48 150 43C153 45 152 51 148 54C138 60 126 64 113 66Z" fill="url(#mermaidBodyGrad1)" />
+        <circle cx="157" cy="39" r="7.5" fill="url(#mermaidBodyGrad1)" />
+        <path d="M148 45C162 43 176 41 190 43C178 46 164 49 149 50Z" fill="url(#mermaidBodyGrad1)" />
+      </svg>
+    </div>
+
+    <!-- Mermaid 2: Glides gently Right-to-Left in lower viewport -->
+    <div class="swimming-mermaid-wrapper mermaid-swim-rtl top-[68%] sm:top-[72%]">
+      <svg width="180" height="96" viewBox="0 0 220 115" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-32 sm:w-44 h-auto">
+        <defs>
+          <linearGradient id="mermaidBodyGrad2" x1="20" y1="30" x2="195" y2="75" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFAFCC" stop-opacity="0.75" />
+            <stop offset="55%" stop-color="#A2D2FF" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#BDE0FE" stop-opacity="0.82" />
+          </linearGradient>
+          <linearGradient id="mermaidFinGrad2" x1="8" y1="45" x2="62" y2="85" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FF8FAB" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#90E0EF" stop-opacity="0.8" />
+          </linearGradient>
+        </defs>
+
+        <circle cx="24" cy="54" r="2.8" fill="#BDE0FE" class="mermaid-trail-dot-1" />
+        <circle cx="14" cy="68" r="2" fill="#FFC2D1" class="mermaid-trail-dot-2" />
+        <circle cx="32" cy="76" r="2.4" fill="#FFFFFF" class="mermaid-trail-dot-3" />
+
+        <g class="mermaid-tail-group">
+          <path d="M114 55C96 54 78 60 54 66C77 71 96 71 114 66Z" fill="url(#mermaidBodyGrad2)" />
+          <g class="mermaid-fin-group">
+            <path d="M55 66C39 51 22 46 12 52C22 59 31 64 42 66C30 69 20 75 13 84C25 87 41 79 55 66Z" fill="url(#mermaidFinGrad2)" />
+          </g>
+        </g>
+
+        <g class="mermaid-hair-group">
+          <path d="M153 33C139 24 117 25 101 35C114 35 125 36 135 41C122 42 110 45 103 50C119 51 136 47 150 42Z" fill="url(#mermaidFinGrad2)" />
+        </g>
+
+        <path d="M113 55C126 53 139 48 150 43C153 45 152 51 148 54C138 60 126 64 113 66Z" fill="url(#mermaidBodyGrad2)" />
+        <circle cx="157" cy="39" r="7.5" fill="url(#mermaidBodyGrad2)" />
+        <path d="M148 45C162 43 176 41 190 43C178 46 164 49 149 50Z" fill="url(#mermaidBodyGrad2)" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"
+       class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="pearl-card rounded-2xl px-5 py-3.5 shadow-xl flex items-center gap-3">
+      <span class="w-8 h-8 rounded-full bg-gradient-to-tr from-pastel-pink to-pastel-blueSky flex items-center justify-center text-white shrink-0">
+        <i data-lucide="sparkles" class="w-4 h-4"></i>
+      </span>
+      <div>
+        <p id="toast-title" class="text-sm font-bold text-slate-800 dark:text-slate-100">Copied!</p>
+        <p id="toast-desc" class="text-xs text-slate-600 dark:text-slate-300">Copied to clipboard.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. STICKY TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b border-pastel-pinkSoft/40 bg-white/75 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-end gap-3 relative">
+
+      <!-- Centered Pearl Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-1 lg:gap-2 p-1 rounded-full border border-white/80 dark:border-slate-600/50 bg-slate-100/70 dark:bg-slate-800/70 shadow-sm text-sm font-semibold text-slate-600">
+        <a href="#about" data-nav="about" onclick="setActiveNav('about')" class="nav-pearl-link hover:text-pastel-pink">
+          <span class="nav-pearl-dot" aria-hidden="true"></span>
+          <span>About</span>
+        </a>
+        <a href="#projects" data-nav="projects" onclick="setActiveNav('projects')" class="nav-pearl-link hover:text-sky-500">
+          <span class="nav-pearl-dot" aria-hidden="true"></span>
+          <span>Projects</span>
+        </a>
+        <a href="#experience" data-nav="experience" onclick="setActiveNav('experience')" class="nav-pearl-link hover:text-pastel-pink">
+          <span class="nav-pearl-dot" aria-hidden="true"></span>
+          <span>Experience</span>
+        </a>
+        <a href="#skills" data-nav="skills" onclick="setActiveNav('skills')" class="nav-pearl-link hover:text-sky-500">
+          <span class="nav-pearl-dot" aria-hidden="true"></span>
+          <span>Skills</span>
+        </a>
+        <a href="#contact" data-nav="contact" onclick="setActiveNav('contact')" class="nav-pearl-link hover:text-pastel-pink">
+          <span class="nav-pearl-dot" aria-hidden="true"></span>
+          <span>Contact</span>
+        </a>
+      </nav>
+
+      <!-- Icon-Only 3D Flip Light / Dark Mode Toggle -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button type="button"
+                id="theme-toggle-btn"
+                onclick="toggleTheme()"
+                aria-label="Toggle Light and Dark Mode"
+                title="Switch Light / Dark Mode"
+                class="theme-flip-scene w-11 h-11 rounded-2xl pearl-card p-0 cursor-pointer hover:scale-105 active:scale-95 transition-transform focus:outline-none">
+          <div class="theme-flip-card">
+            <!-- Front Face: Light Pearl Mode (Sun Icon) -->
+            <span class="theme-flip-face bg-gradient-to-br from-pastel-pinkMist via-white to-pastel-blueMist text-pink-500">
+              <i data-lucide="sun" class="w-5 h-5"></i>
+            </span>
+            <!-- Back Face: Deep Ocean Dark Mode (Moon & Sparkles Icon) -->
+            <span class="theme-flip-face theme-flip-back bg-gradient-to-br from-slate-900 via-indigo-950 to-sky-950 text-sky-300">
+              <i data-lucide="moon-star" class="w-5 h-5"></i>
+            </span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Horizontal Pill Navigation with Glowing Pearl Dot -->
+    <nav aria-label="Mobile Navigation" class="md:hidden flex items-center justify-start sm:justify-center gap-1 px-3 pb-2.5 overflow-x-auto text-xs font-semibold text-slate-600">
+      <a href="#about" data-nav="about" onclick="setActiveNav('about')" class="nav-pearl-link shrink-0">
+        <span class="nav-pearl-dot" aria-hidden="true"></span>
+        <span>About</span>
+      </a>
+      <a href="#projects" data-nav="projects" onclick="setActiveNav('projects')" class="nav-pearl-link shrink-0">
+        <span class="nav-pearl-dot" aria-hidden="true"></span>
+        <span>Projects</span>
+      </a>
+      <a href="#experience" data-nav="experience" onclick="setActiveNav('experience')" class="nav-pearl-link shrink-0">
+        <span class="nav-pearl-dot" aria-hidden="true"></span>
+        <span>Experience</span>
+      </a>
+      <a href="#skills" data-nav="skills" onclick="setActiveNav('skills')" class="nav-pearl-link shrink-0">
+        <span class="nav-pearl-dot" aria-hidden="true"></span>
+        <span>Skills</span>
+      </a>
+      <a href="#contact" data-nav="contact" onclick="setActiveNav('contact')" class="nav-pearl-link shrink-0">
+        <span class="nav-pearl-dot" aria-hidden="true"></span>
+        <span>Contact</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- 2. HERO SECTION (WITH TYPEWRITER TAGLINE) -->
+  <section id="hero" class="relative ocean-caustics pt-12 pb-16 sm:pt-16 sm:pb-20 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Left Column -->
+        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+          <!-- Welcoming Mermaidcore Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full pearl-card text-xs sm:text-sm font-semibold text-slate-700">
+            <span>✨ Welcome to My Portolio</span>
+          </div>
+
+          <!-- Main Heading & Typewriter Animated Tagline -->
+          <div class="space-y-2.5">
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight text-slate-800 dark:text-slate-100">
+              Hi, I'm <span class="text-mermaid-gradient">Safira Dwita Ramadhani.</span>
+            </h1>
+
+            <!-- Typewriter Line -->
+            <div class="min-h-[2.4rem] sm:min-h-[2.75rem] flex items-center justify-center lg:justify-start">
+              <p class="font-serif italic text-2xl sm:text-3xl font-semibold text-sky-600/95 dark:text-sky-300">
+                <span id="typewriter-text">Curious Mind, Creative Ideas.</span><span aria-hidden="true" class="inline-block w-[2.5px] h-6 sm:h-7 ml-1 align-middle bg-gradient-to-b from-pastel-pink to-sky-500 dark:to-sky-300 animate-cursor-blink rounded-full"></span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 text-slate-600 dark:text-slate-300">
+            I'm a Software Engineering Technology student at Universitas Gadjah Mada who enjoys learning, exploring new ideas, and creating meaningful digital experiences through technology.
+          </p>
+
+          <!-- Interest Labels -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
+            <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-pastel-pinkMist dark:bg-pink-500/20 text-pink-700 dark:text-pink-200 border border-pastel-pinkSoft dark:border-pink-400/35 shadow-2xs">
+              Technology
+            </span>
+            <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-pastel-blueMist dark:bg-sky-500/20 text-sky-700 dark:text-sky-200 border border-pastel-blueSoft dark:border-sky-400/35 shadow-2xs">
+              Creativity
+            </span>
+            <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-purple-50 dark:bg-purple-500/20 text-purple-700 dark:text-purple-200 border border-purple-200 dark:border-purple-400/35 shadow-2xs">
+              Continuous Learning
+            </span>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a href="#projects" class="btn-mermaid px-6 py-3.5 rounded-2xl text-sm font-semibold flex items-center gap-2 shadow-md">
+              <span>Explore My Work</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#about"
+               class="px-6 py-3.5 rounded-2xl pearl-card text-sm font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2 hover:border-pastel-pink">
+              <i data-lucide="sparkles" class="w-4 h-4 text-pastel-pink"></i>
+              <span>Get to Know Me</span>
+            </a>
+          </div>
+
+          <!-- Small Decorative Text -->
+          <p class="pt-2 text-xs sm:text-sm font-serif italic text-slate-500 dark:text-slate-400 flex items-center justify-center lg:justify-start gap-2">
+      
+          
+          </p>
+        </div>
+
+        <!-- Right Column: Organic Pearl Profile Photo Frame -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="relative w-full max-w-xs sm:max-w-sm animate-float-slow">
+            <div class="absolute -inset-5 rounded-full bg-gradient-to-tr from-pastel-pinkSoft/70 via-pastel-blueSoft/70 to-pastel-pinkMist/70 dark:from-pink-500/25 dark:via-sky-500/25 dark:to-purple-500/25 blur-2xl animate-pulse-glow"></div>
+            <!-- Multi-layered Iridescent Orbit Ring -->
+            <div aria-hidden="true" class="absolute -inset-3.5 rounded-[44%_56%_52%_48%/46%_44%_56%_54%] border border-dashed border-pastel-pink/55 dark:border-sky-400/35 animate-spin-slow pointer-events-none"></div>
+            <div aria-hidden="true" class="absolute -inset-1.5 rounded-[40%_60%_54%_46%/44%_42%_58%_56%] border border-pastel-blueSky/65 dark:border-pink-400/30 pointer-events-none"></div>
+
+            <div class="relative mermaid-photo-frame">
+              <div id="hero-photo-container" class="mermaid-photo-inner bg-gradient-to-b from-pastel-ice via-purple-50/60 to-pastel-pinkMist dark:from-[#0E2440] dark:via-[#171E3B] dark:to-[#281934] aspect-[4/5] relative flex items-center justify-center">
+                <!-- Populated by STATIC_MEDIA.heroPhoto -->
+              </div>
+
+              <!-- Floating Pearl Badge Top Left -->
+              <!-- <div class="absolute -top-3 -left-3 pearl-card rounded-2xl px-3.5 py-2 shadow-md flex items-center gap-2">
+                <i data-lucide="shell" class="w-3.5 h-3.5 text-pastel-pink"></i>
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-200">SOFTWARE ENGINEERING</span>
+              </div> -->
+
+              <!-- Floating Pearl Badge Bottom Right -->
+              <!-- <div class="absolute -bottom-3 -right-3 pearl-card rounded-2xl px-4 py-2.5 shadow-md flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-sky-500 dark:text-sky-400"></i>
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Yogyakarta</span>
+              </div> -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Pastel Ocean Wave SVG Divider -->
+    <div class="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
+      <svg class="relative block w-full h-12 sm:h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path class="fill-[#BDE0FE]/35 dark:fill-sky-500/10" d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 3. ABOUT ME SECTION -->
+  <section id="about" class="py-8 sm:py-12 relative z-10 overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute top-10 left-1/4 w-72 h-72 rounded-full bg-[#FCEAF3]/70 dark:bg-pink-500/10 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute bottom-10 right-1/4 w-80 h-80 rounded-full bg-[#E8F4FF]/80 dark:bg-sky-500/10 blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="pearl-card rounded-[2.5rem] p-6 sm:p-10 lg:p-12 bg-gradient-to-br from-white/90 via-[#FCEAF3]/35 to-[#E8F4FF]/45 dark:from-[#0D1B30]/90 dark:via-[#1B1734]/75 dark:to-[#0D253F]/80 relative overflow-hidden">
+        <svg aria-hidden="true" class="absolute -top-6 -right-6 w-44 h-44 text-purple-200/45 dark:text-purple-400/15 pointer-events-none" viewBox="0 0 200 200" fill="none">
+          <circle cx="135" cy="65" r="52" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 6" />
+          <circle cx="135" cy="65" r="34" stroke="currentColor" stroke-width="1" />
+        </svg>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+
+          <!-- Left Column: Personal Photo Frame -->
+          <div class="lg:col-span-5 flex justify-center reveal-on-scroll">
+            <div class="relative w-full max-w-sm">
+              <div aria-hidden="true" class="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-[#FCEAF3] via-purple-100/80 to-[#E8F4FF] dark:from-pink-500/20 dark:via-purple-500/20 dark:to-sky-500/20 blur-2xl opacity-90 animate-pulse-glow"></div>
+
+              <span aria-hidden="true" class="pearl-orb-deco w-6 h-6 rounded-full absolute -top-3 -left-3 z-20 animate-float-slow"></span>
+              <span aria-hidden="true" class="pearl-orb-deco w-4 h-4 rounded-full absolute top-8 -left-6 z-20 animate-float-slow" style="animation-delay: 1.4s;"></span>
+              <span aria-hidden="true" class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#E8F4FF]/90 to-white/95 dark:from-sky-400/30 dark:to-pink-400/30 border border-white dark:border-sky-300/40 shadow-sm absolute -bottom-4 left-6 z-20 animate-float-slow" style="animation-delay: 2.1s;"></span>
+              <span aria-hidden="true" class="pearl-orb-deco w-5 h-5 rounded-full absolute -bottom-2 -right-2 z-20 animate-float-slow" style="animation-delay: 0.9s;"></span>
+
+              <div class="relative about-pearl-frame rounded-[2.25rem] p-3 border border-white/90 dark:border-sky-300/25">
+                <div id="about-photo-container" class="relative rounded-[1.75rem] overflow-hidden bg-gradient-to-b from-[#E8F4FF] via-purple-50/50 to-[#FCEAF3] dark:from-[#0E2440] dark:via-[#171E3B] dark:to-[#281934] h-80 sm:h-96 flex items-center justify-center">
+                  <!-- Populated by STATIC_MEDIA.aboutPhoto -->
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Narrative & Info Cards -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="reveal-on-scroll">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.2em] bg-white/85 dark:bg-pink-500/15 text-pink-600 dark:text-pink-300 border border-pastel-pinkSoft/70 dark:border-pink-400/30 shadow-2xs">
+                <i data-lucide="shell" class="w-3.5 h-3.5 text-pastel-pink"></i>
+                <span>A LITTLE ABOUT ME</span>
+              </span>
+
+              <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-slate-800 dark:text-slate-100 mt-3 leading-tight">
+                A Curious Mind, <span class="text-mermaid-gradient italic">Always Growing.</span>
+              </h2>
+            </div>
+
+            <div class="space-y-3.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed reveal-on-scroll reveal-delay-1">
+              <p>
+                Hi! I'm <strong class="font-semibold text-slate-800 dark:text-white">Safira Dwita Ramadhani</strong>, an undergraduate student of Software Engineering Technology at Universitas Gadjah Mada.
+              </p>
+              <p>
+                I enjoy discovering new things, exploring different ideas, and learning through experiences. Throughout my journey, I've had opportunities to work on various projects, collaborate with different people, and take part in organizational activities.
+              </p>
+              <p>
+                I believe every experience brings a new perspective and an opportunity to grow. I'm always excited to challenge myself, embrace new opportunities, and see where each journey takes me.
+              </p>
+            </div>
+
+            <!-- Two Info Cards -->
+            <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4 reveal-on-scroll reveal-delay-2">
+              <!-- Card 1: Education (#E8F4FF in Light Mode, Deep Ocean Blue Glass in Dark Mode) -->
+              <div style="background-color: var(--edu-card-bg);"
+                   class="rounded-3xl p-5 border border-sky-200/80 dark:border-sky-400/30 shadow-sm hover:-translate-y-1 transition-all duration-300 flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-white/90 dark:bg-sky-500/20 text-sky-600 dark:text-sky-300 flex items-center justify-center shadow-2xs shrink-0 border border-sky-100 dark:border-sky-400/30">
+                  <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                </div>
+                <div class="space-y-0.5">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700/80 dark:text-sky-300 block">Education</span>
+                  <h3 class="text-sm sm:text-[15px] font-bold text-slate-800 dark:text-slate-100 leading-snug">
+                    Universitas Gadjah Mada
+                  </h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Software Engineering Technology
+                  </p>
+                </div>
+              </div>
+
+              <!-- Card 2: Areas of Interest (#FCEAF3 in Light Mode, Deep Coral-Plum Glass in Dark Mode) -->
+              <div style="background-color: var(--interest-card-bg);"
+                   class="rounded-3xl p-5 border border-pink-200/80 dark:border-pink-400/30 shadow-sm hover:-translate-y-1 transition-all duration-300 flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-white/90 dark:bg-pink-500/20 text-pink-500 dark:text-pink-300 flex items-center justify-center shadow-2xs shrink-0 border border-pink-100 dark:border-pink-400/30">
+                  <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div class="space-y-0.5">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-pink-700/80 dark:text-pink-300 block">Areas of Interest</span>
+                  <h3 class="text-sm sm:text-[15px] font-bold text-slate-800 dark:text-slate-100 leading-snug">
+                    Technology • Creativity • Collaboration
+                  </h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Exploring ideas and new possibilities
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Closing Quote -->
+            <div class="pt-2 reveal-on-scroll reveal-delay-3">
+              <blockquote class="px-5 py-3.5 rounded-2xl bg-white/75 dark:bg-slate-900/55 border border-purple-200/60 dark:border-purple-400/25 flex items-center gap-3 shadow-2xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-pastel-pink to-pastel-blueSky shrink-0"></span>
+                <p class="font-serif italic text-lg sm:text-xl font-semibold text-slate-700 dark:text-slate-200">
+                  “Growing through every little experience.”
+                </p>
+              </blockquote>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SECTION 1: MY PROJECTS -->
+  <section id="projects" class="py-8 sm:py-12 relative z-10 overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute top-12 right-12 w-72 h-72 rounded-full bg-pastel-blueSoft/35 dark:bg-sky-500/10 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute bottom-12 left-12 w-72 h-72 rounded-full bg-pastel-pinkMist/60 dark:bg-pink-500/10 blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-2xl mb-12 reveal-on-scroll">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.2em] bg-white/85 dark:bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-pastel-blueSoft/80 dark:border-sky-400/30 shadow-2xs">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-500 dark:text-sky-400"></i>
+          <span>MY PROJECTS</span>
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 text-slate-800 dark:text-slate-100 leading-tight">
+          A Collection of <span class="text-mermaid-gradient italic">My Work.</span>
+        </h2>
+        <p class="text-sm sm:text-base mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">
+          A glimpse of the projects I've worked on, the ideas behind them, and the experiences I've gained along the way.
+        </p>
+      </div>
+
+      <!-- 2-Column Desktop Grid for Projects -->
+      <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SECTION 2: ORGANIZATIONAL EXPERIENCE -->
+  <section id="experience" class="py-8 sm:py-12 relative z-10 overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute top-16 left-1/4 w-80 h-80 rounded-full bg-purple-100/45 dark:bg-purple-500/10 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute bottom-10 right-1/5 w-72 h-72 rounded-full bg-pastel-pinkMist/65 dark:bg-pink-500/10 blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-2xl mb-12 reveal-on-scroll">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.2em] bg-white/85 dark:bg-pink-500/15 text-pink-600 dark:text-pink-300 border border-pastel-pinkSoft/80 dark:border-pink-400/30 shadow-2xs">
+          <i data-lucide="shell" class="w-3.5 h-3.5 text-pastel-pink"></i>
+          <span>MY JOURNEY</span>
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 text-slate-800 dark:text-slate-100 leading-tight">
+          Growing Through <span class="text-mermaid-gradient italic">Experiences.</span>
+        </h2>
+        <p class="text-sm sm:text-base mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">
+          The people I've met, the teams I've worked with, and the experiences that have shaped my journey.
+        </p>
+      </div>
+
+      <!-- 2-Column Desktop Grid for Organizational Experience -->
+      <div id="experience-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SKILLS SECTION ("WHAT I BRING TO THE TABLE") -->
+  <section id="skills" class="py-8 sm:py-12 relative z-10 overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute top-16 left-1/4 w-80 h-80 rounded-full bg-[#E8F4FF]/75 dark:bg-sky-500/10 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute bottom-16 right-1/4 w-80 h-80 rounded-full bg-[#FCEAF3]/75 dark:bg-pink-500/10 blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal-on-scroll">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.2em] bg-white/85 dark:bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-pastel-blueSoft/80 dark:border-sky-400/30 shadow-2xs">
+          <i data-lucide="gem" class="w-3.5 h-3.5 text-pastel-pink"></i>
+          <span>TREASURES &amp; SKILLS</span>
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 text-slate-800 dark:text-slate-100 leading-tight">
+          What I Bring to <span class="text-mermaid-gradient italic">the Table</span>
+        </h2>
+        <p class="text-sm sm:text-base mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">
+          A collection of skills I've developed through learning, exploring, and gaining experiences. From building digital solutions to working with others, each skill represents a part of my journey and continuous growth.
+        </p>
+      </div>
+
+      <!-- SUBSECTION 1: HARD SKILLS -->
+      <div class="mb-14 reveal-on-scroll reveal-delay-1">
+        <div class="pearl-card rounded-[2.25rem] p-6 sm:p-9 bg-gradient-to-br from-white/90 via-[#E8F4FF]/45 to-purple-50/40 dark:from-[#0D1B30]/90 dark:via-[#0E2440]/75 dark:to-[#181B36]/80">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7 pb-5 border-b border-sky-200/60 dark:border-sky-400/20">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8F4FF] dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 border border-sky-200/90 dark:border-sky-400/30 text-xs font-bold mb-2">
+                <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+                <span>Technical &amp; Digital Craft</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-slate-800 dark:text-slate-100">
+                Hard Skills
+              </h3>
+              <p class="text-xs sm:text-sm italic text-slate-600 dark:text-slate-300 mt-1">
+                Practical abilities and knowledge I've gained through projects and hands-on experiences.
+              </p>
+            </div>
+            <span class="text-xs font-bold text-sky-600/80 dark:text-sky-300 bg-white/80 dark:bg-slate-900/60 px-3.5 py-1.5 rounded-full border border-sky-200/70 dark:border-sky-400/25 self-start sm:self-auto">
+              8 Capabilities
+            </span>
+          </div>
+
+          <div id="hard-skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBSECTION 2: SOFT SKILLS -->
+      <div class="mb-12 reveal-on-scroll reveal-delay-2">
+        <div class="pearl-card rounded-[2.25rem] p-6 sm:p-9 bg-gradient-to-br from-white/90 via-[#FCEAF3]/45 to-purple-50/40 dark:from-[#0D1B30]/90 dark:via-[#261630]/75 dark:to-[#181B36]/80">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7 pb-5 border-b border-pink-200/60 dark:border-pink-400/20">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FCEAF3] dark:bg-pink-500/20 text-pink-700 dark:text-pink-300 border border-pink-200/90 dark:border-pink-400/30 text-xs font-bold mb-2">
+                <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i>
+                <span>Mindset &amp; Collaboration</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-slate-800 dark:text-slate-100">
+                Soft Skills
+              </h3>
+              <p class="text-xs sm:text-sm italic text-slate-600 dark:text-slate-300 mt-1">
+                Personal qualities that shape how I learn, collaborate, and approach challenges.
+              </p>
+            </div>
+            <span class="text-xs font-bold text-pink-600/80 dark:text-pink-300 bg-white/80 dark:bg-slate-900/60 px-3.5 py-1.5 rounded-full border border-pink-200/70 dark:border-pink-400/25 self-start sm:self-auto">
+              10 Qualities
+            </span>
+          </div>
+
+          <div id="soft-skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7. CONTACT PERSON SECTION -->
+  <section id="contact" class="py-8 sm:py-12 relative z-10 overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute top-12 left-1/3 w-72 h-72 rounded-full bg-pastel-pinkMist/65 dark:bg-pink-500/10 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute bottom-10 right-1/4 w-72 h-72 rounded-full bg-pastel-blueMist/75 dark:bg-sky-500/10 blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="pearl-card rounded-[2.5rem] p-6 sm:p-10 lg:p-12 bg-gradient-to-br from-white/90 via-[#FCEAF3]/40 to-[#E8F4FF]/50 dark:from-[#0D1B30]/90 dark:via-[#1B1734]/75 dark:to-[#0D253F]/80 relative overflow-hidden text-center">
+        <span aria-hidden="true" class="pearl-orb-deco w-5 h-5 rounded-full absolute top-6 left-7 animate-float-slow"></span>
+        <span aria-hidden="true" class="pearl-orb-deco w-4 h-4 rounded-full absolute top-8 right-8 animate-float-slow" style="animation-delay: 1.2s;"></span>
+
+        <div class="max-w-2xl mx-auto relative z-10 reveal-on-scroll">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.2em] bg-white/85 dark:bg-pink-500/15 text-pink-600 dark:text-pink-300 border border-pastel-pinkSoft/80 dark:border-pink-400/30 shadow-2xs">
+            <i data-lucide="shell" class="w-3.5 h-3.5 text-pastel-pink"></i>
+            <span>CONTACT PERSON</span>
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 text-slate-800 dark:text-slate-100 leading-tight">
+            Let’s Connect &amp; <span class="text-mermaid-gradient italic">Say Hello.</span>
+          </h2>
+          <p class="text-sm sm:text-base mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">
+            Feel free to reach out for collaborations, project discussions, or simply to connect!
+          </p>
+        </div>
+
+        <!-- 5 Contact Person Cards (Email, LinkedIn, GitHub, Instagram, Phone/WhatsApp) -->
+        <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5 mt-9 text-left">
+          <!-- CP 1: Email -->
+          <div class="p-5 rounded-3xl bg-white/85 dark:bg-slate-900/65 border border-pastel-pinkSoft/70 dark:border-pink-400/25 shadow-sm flex flex-col justify-between gap-4 hover:-translate-y-1 transition-transform">
+            <div class="flex items-start justify-between gap-2">
+              <div class="w-11 h-11 rounded-2xl bg-pastel-pinkMist dark:bg-pink-500/20 text-pastel-pink flex items-center justify-center">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <button type="button" onclick="copyText('safiradrmd@gmail.com', 'Email Copied!', 'safiradrmd@gmail.com')"
+                      class="px-3 py-1.5 rounded-xl text-xs font-bold bg-pastel-pinkMist dark:bg-pink-500/20 text-pink-600 dark:text-pink-300 hover:bg-pastel-pink hover:text-white transition-colors">
+                Copy
+              </button>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Email</p>
+              <a href="mailto:safiradrmd@gmail.com" class="text-xs font-bold text-slate-800 dark:text-slate-100 hover:text-pastel-pink transition-colors break-all">
+                safiradrmd@gmail.com
+              </a>
+            </div>
+          </div>
+
+          <!-- CP 2: LinkedIn -->
+          <div class="p-5 rounded-3xl bg-white/85 dark:bg-slate-900/65 border border-pastel-blueSoft/80 dark:border-sky-400/25 shadow-sm flex flex-col justify-between gap-4 hover:-translate-y-1 transition-transform group">
+            <div class="flex items-start justify-between gap-2">
+              <div class="w-11 h-11 rounded-2xl bg-pastel-blueMist dark:bg-sky-500/20 text-sky-600 dark:text-sky-300 flex items-center justify-center">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM3.56 9h3.554v11.452H3.56z"/></svg>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="copyText('https://www.linkedin.com/in/safira-dwita-ramadhani-85531a326/', 'LinkedIn Link Copied!', 'Profile URL is ready to paste.')"
+                        class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-pastel-blueMist dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 hover:bg-sky-500 hover:text-white transition-colors">
+                  Copy
+                </button>
+                <a href="https://www.linkedin.com/in/safira-dwita-ramadhani-85531a326/" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn Profile"
+                   class="p-1.5 rounded-xl bg-pastel-blueMist dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 hover:bg-sky-500 hover:text-white transition-colors">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">LinkedIn</p>
+              <a href="https://www.linkedin.com/in/safira-dwita-ramadhani-85531a326/" target="_blank" rel="noopener noreferrer"
+                 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-sky-600 dark:group-hover:text-sky-300 transition-colors block truncate">
+                Safira Dwita Ramadhani
+              </a>
+            </div>
+          </div>
+
+          <!-- CP 3: GitHub -->
+          <a href="https://github.com/safiradrmd" target="_blank" rel="noopener noreferrer"
+             class="p-5 rounded-3xl bg-white/85 dark:bg-slate-900/65 border border-purple-200/80 dark:border-purple-400/25 shadow-sm flex flex-col justify-between gap-4 hover:-translate-y-1 transition-transform group">
+            <div class="flex items-start justify-between gap-2">
+              <div class="w-11 h-11 rounded-2xl bg-purple-50 dark:bg-purple-500/20 text-purple-600 dark:text-purple-300 flex items-center justify-center">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.3-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.5 11.5 0 0 1 6.004 0c2.291-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.873.12 3.176.77.84 1.234 1.91 1.234 3.221 0 4.609-2.807 5.628-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12z"/></svg>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-50 dark:bg-purple-500/20 text-purple-600 dark:text-purple-300 group-hover:bg-purple-500 group-hover:text-white transition-colors inline-flex items-center gap-1">
+                Visit <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">GitHub</p>
+              <p class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors break-all">
+                github.com/safiradrmd
+              </p>
+            </div>
+          </a>
+
+          <!-- CP 4: Instagram -->
+          <div class="p-5 rounded-3xl bg-white/85 dark:bg-slate-900/65 border border-pastel-pinkSoft/80 dark:border-pink-400/25 shadow-sm flex flex-col justify-between gap-4 hover:-translate-y-1 transition-transform group">
+            <div class="flex items-start justify-between gap-2">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-pastel-pinkMist to-purple-50 dark:from-pink-500/20 dark:to-purple-500/20 text-pink-600 dark:text-pink-300 flex items-center justify-center">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="w-5 h-5 fill-none stroke-current" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" class="fill-current stroke-none"/></svg>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="copyText('@safiradrmd', 'Username Copied!', '@safiradrmd is ready to paste.')"
+                        class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-pastel-pinkMist dark:bg-pink-500/20 text-pink-600 dark:text-pink-300 hover:bg-pastel-pink hover:text-white transition-colors">
+                  Copy
+                </button>
+                <a href="https://instagram.com/safiradrmd" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram Profile"
+                   class="p-1.5 rounded-xl bg-pastel-pinkMist dark:bg-pink-500/20 text-pink-600 dark:text-pink-300 hover:bg-pastel-pink hover:text-white transition-colors">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Instagram</p>
+              <a href="https://instagram.com/safiradrmd" target="_blank" rel="noopener noreferrer"
+                 class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-pink-600 dark:group-hover:text-pink-300 transition-colors block truncate">
+                @safiradrmd
+              </a>
+            </div>
+          </div>
+
+          <!-- CP 5: Phone / WhatsApp -->
+          <div class="p-5 rounded-3xl bg-white/85 dark:bg-slate-900/65 border border-pastel-blueSoft/70 dark:border-sky-400/25 shadow-sm flex flex-col justify-between gap-4 hover:-translate-y-1 transition-transform">
+            <div class="flex items-start justify-between gap-2">
+              <div class="w-11 h-11 rounded-2xl bg-pastel-blueMist dark:bg-sky-500/20 text-sky-600 dark:text-sky-300 flex items-center justify-center">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </div>
+              <button type="button" onclick="copyText('082229612629', 'Number Copied!', '0822-2961-2629 is ready to call or chat.')"
+                      class="px-3 py-1.5 rounded-xl text-xs font-bold bg-pastel-blueMist dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 hover:bg-sky-500 hover:text-white transition-colors">
+                Copy
+              </button>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Phone / WhatsApp</p>
+              <a href="https://wa.me/6282229612629" target="_blank" rel="noopener noreferrer"
+                 class="text-xs font-bold text-slate-800 dark:text-slate-100 hover:text-sky-600 dark:hover:text-sky-300 transition-colors">
+                0822-2961-2629
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="mt-12 pt-6 border-t border-pastel-pinkSoft/40 dark:border-sky-400/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+        <p>© 2026 Safira Dwita Ramadhani </p>
+        <div class="flex items-center gap-4">
+          <a href="https://www.linkedin.com/in/safira-dwita-ramadhani-85531a326/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+             class="p-2 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-pastel-blueSoft/70 dark:border-sky-400/25 text-sky-600 dark:text-sky-300 hover:bg-sky-500 hover:text-white transition-colors">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM3.56 9h3.554v11.452H3.56z"/></svg>
+          </a>
+          <a href="https://github.com/safiradrmd" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+             class="p-2 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-purple-200/80 dark:border-purple-400/25 text-purple-600 dark:text-purple-300 hover:bg-purple-500 hover:text-white transition-colors">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.3-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.5 11.5 0 0 1 6.004 0c2.291-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.873.12 3.176.77.84 1.234 1.91 1.234 3.221 0 4.609-2.807 5.628-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+          <a href="https://instagram.com/safiradrmd" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+             class="p-2 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-pastel-pinkSoft/70 dark:border-pink-400/25 text-pink-600 dark:text-pink-300 hover:bg-pastel-pink hover:text-white transition-colors">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" class="fill-current stroke-none"/></svg>
+          </a>
+          <a href="mailto:safiradrmd@gmail.com" aria-label="Email"
+             class="p-2 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-pastel-pinkSoft/70 dark:border-pink-400/25 text-pink-600 dark:text-pink-300 hover:bg-pastel-pink hover:text-white transition-colors">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+          </a>
+          <a href="#hero" class="font-semibold hover:text-pastel-pink transition-colors ml-1">Back to Top ↑</a>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- STATIC DETAIL MODAL WITH 16:9 IMAGE GALLERY CAROUSEL -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/60 backdrop-blur-sm">
+    <div class="pearl-card modal-panel bg-white/95 dark:bg-[#0D1B30]/95 rounded-[2rem] max-w-3xl w-full p-5 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <!-- Close Button -->
+      <button type="button" onclick="closeDetailModal()" aria-label="Close Modal"
+              class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 w-10 h-10 rounded-2xl bg-white/90 dark:bg-slate-800/90 border border-pastel-pinkSoft/70 dark:border-sky-400/30 text-slate-700 dark:text-slate-200 hover:bg-pastel-pink hover:text-white flex items-center justify-center transition-colors shadow-sm">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <!-- Modal Header Badges -->
+      <div id="modal-badge-row" class="flex flex-wrap items-center gap-2 pr-12 mb-2.5"></div>
+
+      <!-- Modal Title & Subtitle -->
+      <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-slate-800 dark:text-slate-100 leading-snug"></h3>
+      <p id="modal-subtitle" class="text-xs sm:text-sm font-bold text-sky-600 dark:text-sky-300 mt-1"></p>
+
+      <!-- Gallery / Carousel Area -->
+      <div class="mt-5">
+        <!-- Main Viewer keeps the full image visible and fits the screen height -->
+        <div id="modal-carousel-stage" class="relative aspect-video max-h-[48vh] w-full rounded-2xl overflow-hidden border border-pastel-blueSoft/80 dark:border-sky-400/25 bg-gradient-to-br from-[#E8F4FF] via-purple-50 to-[#FCEAF3] dark:from-[#0E2440] dark:via-[#1B1734] dark:to-[#281934] shadow-inner">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- Thumbnail Strip -->
+        <div id="modal-thumbnails" class="flex items-center gap-2.5 mt-3 overflow-x-auto pb-1">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Overview & Responsibilities -->
+      <div class="mt-6 pt-5 border-t border-slate-200/70 dark:border-slate-700/70 space-y-5">
+        <div>
+          <h4 id="modal-overview-heading" class="text-xs uppercase tracking-widest font-bold text-sky-600 dark:text-sky-300 mb-2">Overview</h4>
+          <p id="modal-overview-text" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase tracking-widest font-bold text-pastel-pink mb-2.5">Responsibilities</h4>
+          <ul id="modal-bullets" class="space-y-2 text-sm text-slate-600 dark:text-slate-300"></ul>
+        </div>
+
+        <div id="modal-project-extra" class="hidden grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-2xl bg-[#E8F4FF]/70 dark:bg-sky-500/15 border border-sky-200/80 dark:border-sky-400/25">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 block mb-2">Technologies &amp; Focus Areas</span>
+            <div id="modal-tech-list" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#FCEAF3]/70 dark:bg-pink-500/15 border border-pink-200/80 dark:border-pink-400/25 flex flex-col justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-pink-700 dark:text-pink-300 block mb-1.5">GitHub / Demo Access</span>
+            <p id="modal-link-status" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-3">
+        <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+        <button type="button" onclick="closeDetailModal()"
+                class="px-5 py-2.5 rounded-xl btn-mermaid text-xs font-semibold ml-auto">
+          Close Details
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATIC PORTFOLIO CONFIGURATION & INTERACTIVE SCRIPT -->
+  <script>
+    /* ==========================================================================
+       0. STATIC_MEDIA CONFIGURATION
+       Place your photos next to `index.html`, then list their file paths below.
+       Leave empty `""` or `[]` to display clean
+       Mermaidcore pastel frames until your files are ready.
+       ========================================================================== */
+    const STATIC_MEDIA = {
+      heroPhoto: "fotobajukorsa.jpeg",
+      aboutPhoto: "fotowanitakarir.jpeg",
+      projects: {
+        simhaji: ["SIMHAJI.png", "fotbarsimhaji.jpeg"],
+        sipelita: ["SIPELITA.png", "fotbarsipelita.jpeg"]
+      },
+      experience: {
+        assets: ["fotohr1.jpeg", "fotohr2.png", "fotohr3.png"],
+        digipreneur: ["fotobardpy.jpeg"],
+        palpod: ["fotopalpod.png"]
+      }
+    };
+
+    /* ==========================================================================
+       1. HERO TYPEWRITER ANIMATION
+       ========================================================================== */
+    const typewriterPhrases = [
+      "Curious Mind, Creative Ideas.",
+      "Building Meaningful Digital Experiences.",
+      "Always Learning, Always Growing."
+    ];
+
+    function initTypewriter() {
+      const target = document.getElementById('typewriter-text');
+      if (!target) return;
+
+      let phraseIndex = 0;
+      let charIndex = typewriterPhrases[0].length;
+      let isDeleting = false;
+
+      function tick() {
+        const currentPhrase = typewriterPhrases[phraseIndex];
+
+        if (isDeleting) {
+          charIndex--;
+          target.textContent = currentPhrase.substring(0, charIndex);
+        } else {
+          charIndex++;
+          target.textContent = currentPhrase.substring(0, charIndex);
+        }
+
+        let delay = isDeleting ? 42 : 78;
+
+        if (!isDeleting && charIndex === currentPhrase.length) {
+          delay = 2200; // Pause at full phrase
+          isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          phraseIndex = (phraseIndex + 1) % typewriterPhrases.length;
+          delay = 420;
+        }
+
+        setTimeout(tick, delay);
+      }
+
+      // Start cycling after initial display pause
+      setTimeout(() => {
+        isDeleting = true;
+        tick();
+      }, 2400);
+    }
+
+    /* ==========================================================================
+       2. RENDER HERO & ABOUT STATIC PORTRAITS
+       ========================================================================== */
+    function renderStaticPortraits() {
+      const heroContainer = document.getElementById('hero-photo-container');
+      const aboutContainer = document.getElementById('about-photo-container');
+
+      if (heroContainer) {
+        if (STATIC_MEDIA.heroPhoto) {
+          heroContainer.innerHTML = `
+            <img src="${STATIC_MEDIA.heroPhoto}"
+                 alt="Safira Dwita Ramadhani"
+                 class="w-full h-full object-cover object-top" />
+          `;
+        } else {
+          heroContainer.innerHTML = `
+            <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative">
+              <span aria-hidden="true" class="pearl-orb-deco w-6 h-6 rounded-full absolute top-8 left-8"></span>
+              <span aria-hidden="true" class="pearl-orb-deco w-4 h-4 rounded-full absolute bottom-10 right-8"></span>
+              <div class="w-20 h-20 rounded-full bg-white/90 dark:bg-slate-900/80 border border-pastel-pinkSoft dark:border-pink-400/30 flex items-center justify-center shadow-sm mb-3">
+                <span class="font-serif text-3xl font-bold text-mermaid-gradient">SDR</span>
+              </div>
+              <p class="font-serif text-xl font-bold text-slate-700 dark:text-slate-100">Safira Dwita</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Set <code class="px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-800 text-pink-600 dark:text-pink-300">STATIC_MEDIA.heroPhoto</code></p>
+            </div>
+          `;
+        }
+      }
+
+      if (aboutContainer) {
+        if (STATIC_MEDIA.aboutPhoto) {
+          aboutContainer.innerHTML = `
+            <img src="${STATIC_MEDIA.aboutPhoto}"
+                 alt="Safira Dwita Ramadhani"
+                 class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]" />
+            <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white/45 dark:from-[#081222]/55 to-transparent pointer-events-none"></div>
+          `;
+        } else {
+          aboutContainer.innerHTML = `
+            <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative">
+              <span aria-hidden="true" class="pearl-orb-deco w-5 h-5 rounded-full absolute top-7 right-8"></span>
+              <span aria-hidden="true" class="pearl-orb-deco w-4 h-4 rounded-full absolute bottom-8 left-8"></span>
+              <div class="w-16 h-16 rounded-2xl bg-white/90 dark:bg-slate-900/80 border border-pastel-blueSoft dark:border-sky-400/30 flex items-center justify-center shadow-sm mb-3 text-sky-500 dark:text-sky-300">
+                <i data-lucide="shell" class="w-8 h-8"></i>
+              </div>
+              <p class="font-serif text-lg font-bold text-slate-700 dark:text-slate-100">Safira Dwita Ramadhani</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Set <code class="px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-800 text-sky-600 dark:text-sky-300">STATIC_MEDIA.aboutPhoto</code></p>
+            </div>
+          `;
+        }
+      }
+    }
+
+    /* ==========================================================================
+       3. MY PROJECTS DATA
+       ========================================================================== */
+    const projectsData = [
+      {
+        id: 'simhaji',
+        type: 'project',
+        codeName: 'SIMHAJI',
+        fullName: 'Hajj & Umrah Management Information System',
+        role: 'Frontend Developer',
+        accent: 'pink',
+        description: 'Contributed to developing application interfaces and integrating frontend components with backend APIs to support Hajj and Umrah management processes.',
+        overview: 'An information system built to streamline Hajj and Umrah operational workflows, participant data organization, and travel administration.',
+        responsibilities: [
+          'Developed user interfaces and implemented responsive page layouts aligned with system requirements.',
+          'Integrated frontend components with backend APIs to support seamless data exchange.',
+          'Collaborated with the development team to refine and enhance frontend features.'
+        ],
+        tags: ['Frontend Development', 'API Integration'],
+        technologies: ['Frontend Interface Development', 'REST API Integration'],
+        linkInfo: 'Private institutional repository — detailed walkthrough available upon request.'
+      },
+      {
+        id: 'sipelita',
+        type: 'project',
+        codeName: 'SIPELITA',
+        fullName: 'Nirwasita Tantra Information System',
+        role: 'Project Manager & Quality Assurance',
+        accent: 'blue',
+        description: 'Contributed to project coordination, task monitoring, team communication, and software quality testing throughout the development process.',
+        overview: 'An information system supporting environmental governance reporting, evaluation data workflows, and multi-role coordination.',
+        responsibilities: [
+          'Coordinated team members, organized task distribution, and monitored development progress against project timelines.',
+          'Facilitated clear communication and alignment across team members throughout the development lifecycle.',
+          'Performed functional software testing to ensure features met system requirements.',
+          'Identified and documented bugs or system discrepancies for resolution by the development team.'
+        ],
+        tags: ['Project Management', 'Quality Assurance'],
+        technologies: ['Project Coordination', 'Functional Software Testing', 'Bug Documentation'],
+        linkInfo: 'Institutional system project — documentation and testing insights available upon request.'
+      }
+    ];
+
+    /* ==========================================================================
+       4. ORGANIZATIONAL EXPERIENCE DATA
+       ========================================================================== */
+    const organizationsData = [
+      {
+        id: 'assets',
+        type: 'organization',
+        organization: 'ASSETS UGM',
+        position: 'Vice Head of Human Resource Division',
+        accent: 'pink',
+        description: 'Contributed to managing and developing organizational members through internal programs, team coordination, and activities that encouraged stronger relationships and collaboration.',
+        overview: 'Served in the Human Resource Division of the Software Engineering Technology student association at Universitas Gadjah Mada, focusing on member engagement and internal culture.',
+        responsibilities: [
+          'Contributed to managing and developing organizational members through structured internal programs.',
+          'Facilitated coordination and communication among members across division activities.',
+          'Helped foster a supportive organizational environment that encouraged stronger relationships and teamwork.'
+        ],
+        tags: ['Human Resource', 'Team Coordination', 'Leadership']
+      },
+      {
+        id: 'digipreneur',
+        type: 'organization',
+        organization: 'Digital Preneur Yogyakarta',
+        position: 'Digital Media Staff',
+        accent: 'blue',
+        description: 'Created and edited social media content to support digital publications, community announcements, and organizational activities.',
+        overview: 'Part of the Digital Media team responsible for crafting clear, visually cohesive social media materials for community initiatives and public announcements.',
+        responsibilities: [
+          'Created and edited social media content to support digital publications and community announcements.',
+          'Adapted visual layouts and messaging so organizational activities were communicated clearly.',
+          'Collaborated with fellow media staff throughout content planning, editing, and publication.'
+        ],
+        tags: ['Digital Media', 'Content Editing', 'Visual Communication']
+      },
+      {
+        id: 'palpod',
+        type: 'organization',
+        organization: 'PALPOD — Terpal Podcast',
+        position: 'Digital Media Staff',
+        accent: 'lavender',
+        description: 'Contributed to editing and preparing social media content for podcast publications and digital communication.',
+        overview: 'Supported digital media production for Terpal Podcast by preparing visual promotional assets and social media content for episode releases.',
+        responsibilities: [
+          'Edited and prepared social media visual content for podcast episode publications.',
+          'Supported digital communication workflows to keep audiences informed about upcoming releases.',
+          'Collaborated on creative media materials aligned with the podcast identity.'
+        ],
+        tags: ['Podcast Media', 'Social Media Content', 'Digital Communication']
+      }
+    ];
+
+    /* ==========================================================================
+       5. STATIC GALLERY HELPERS
+       ========================================================================== */
+    let activeCardSlideIndex = {};
+    let activeModalItem = null;
+    let activeModalSlideIndex = 0;
+
+    function getItemImages(item) {
+      if (item.type === 'project') {
+        return STATIC_MEDIA.projects[item.id] || [];
+      }
+      return STATIC_MEDIA.experience[item.id] || [];
+    }
+
+    function findItemById(id) {
+      return projectsData.find(p => p.id === id) || organizationsData.find(o => o.id === id);
+    }
+
+    function stepCardSlide(itemId, delta, event) {
+      if (event) event.stopPropagation();
+      const item = findItemById(itemId);
+      const images = getItemImages(item);
+      if (images.length <= 1) return;
+
+      const current = activeCardSlideIndex[itemId] || 0;
+      activeCardSlideIndex[itemId] = (current + delta + images.length) % images.length;
+
+      renderProjectsSection();
+      renderExperienceSection();
+    }
+
+    function buildCardMediaHTML(item) {
+      const images = getItemImages(item);
+      const isProject = item.type === 'project';
+      const titleLabel = isProject ? item.codeName : item.organization;
+      const configPath = isProject
+        ? `STATIC_MEDIA.projects.${item.id}`
+        : `STATIC_MEDIA.experience.${item.id}`;
+
+      if (images.length === 0) {
+        return `
+          <div class="relative aspect-video w-full rounded-2xl overflow-hidden border border-pastel-pinkSoft/75 dark:border-sky-400/25 bg-gradient-to-br from-[#E8F4FF] via-[#F5F0FF] to-[#FCEAF3] dark:from-[#0E2440] dark:via-[#1B1734] dark:to-[#281934] flex flex-col items-center justify-center p-5 text-center">
+            <div aria-hidden="true" class="absolute -top-6 -left-6 w-24 h-24 rounded-full bg-white/50 dark:bg-sky-400/10 blur-md"></div>
+            <div aria-hidden="true" class="absolute -bottom-8 -right-6 w-28 h-28 rounded-full bg-pastel-pinkSoft/35 dark:bg-pink-400/10 blur-md"></div>
+            <span aria-hidden="true" class="pearl-orb-deco w-3.5 h-3.5 rounded-full absolute top-4 left-4"></span>
+            <span aria-hidden="true" class="pearl-orb-deco w-2.5 h-2.5 rounded-full absolute bottom-4 right-5"></span>
+
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-white/85 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 border border-white dark:border-slate-700 shadow-2xs">
+              16:9 Showcase
+            </span>
+
+            <div class="relative z-10 flex flex-col items-center max-w-xs">
+              <div class="w-11 h-11 rounded-2xl bg-white/90 dark:bg-slate-900/80 text-pastel-pink flex items-center justify-center shadow-sm border border-pastel-pinkSoft/60 dark:border-pink-400/30 mb-2.5">
+                <i data-lucide="${isProject ? 'layout-grid' : 'shell'}" class="w-5 h-5"></i>
+              </div>
+              <p class="font-serif text-base font-bold text-slate-700 dark:text-slate-100">${titleLabel}</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                Add images in <code class="px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-800 text-pink-600 dark:text-pink-300">${configPath}</code>
+              </p>
+            </div>
+          </div>
+        `;
+      }
+
+      const currentIndex = Math.min(activeCardSlideIndex[item.id] || 0, images.length - 1);
+      const currentSrc = images[currentIndex];
+
+      return `
+        <div class="relative aspect-video w-full rounded-2xl overflow-hidden border border-pastel-blueSoft/80 dark:border-sky-400/25 bg-slate-100 dark:bg-slate-900 group/media">
+          <img src="${currentSrc}"
+               alt="${titleLabel} preview ${currentIndex + 1}"
+               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+
+          <div class="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-slate-900/35 to-transparent pointer-events-none"></div>
+
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/90 dark:bg-slate-900/85 backdrop-blur-md text-slate-700 dark:text-slate-200 shadow-sm inline-flex items-center gap-1.5">
+            <i data-lucide="images" class="w-3 h-3 text-pastel-pink"></i>
+            <span>${currentIndex + 1} / ${images.length}</span>
+          </span>
+
+          ${images.length > 1 ? `
+            <button type="button"
+                    onclick="stepCardSlide('${item.id}', -1, event)"
+                    aria-label="Previous image"
+                    class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 hover:bg-pastel-pink hover:text-white flex items-center justify-center shadow-md opacity-90 sm:opacity-0 sm:group-hover/media:opacity-100 transition-opacity">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button type="button"
+                    onclick="stepCardSlide('${item.id}', 1, event)"
+                    aria-label="Next image"
+                    class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 hover:bg-pastel-pink hover:text-white flex items-center justify-center shadow-md opacity-90 sm:opacity-0 sm:group-hover/media:opacity-100 transition-opacity">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       6. RENDER PROJECTS & EXPERIENCE SECTIONS
+       ========================================================================== */
+    function renderProjectsSection() {
+      const grid = document.getElementById('projects-grid');
+      if (!grid) return;
+
+      grid.innerHTML = projectsData.map(project => {
+        const roleBadgeStyle = project.accent === 'pink'
+          ? 'bg-[#FCEAF3] dark:bg-pink-500/20 text-pink-700 dark:text-pink-300 border-pink-200/90 dark:border-pink-400/30'
+          : 'bg-[#E8F4FF] dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 border-sky-200/90 dark:border-sky-400/30';
+
+        return `
+          <article onclick="openDetailModal('${project.id}')"
+                   class="pearl-card pearl-shimmer pearl-spotlight rounded-[2rem] p-5 sm:p-6 cursor-pointer flex flex-col justify-between group">
+            <div class="pearl-spotlight-glow" aria-hidden="true"></div>
+            <div class="relative z-10">
+              ${buildCardMediaHTML(project)}
+
+              <div class="flex flex-wrap items-center justify-between gap-2 mt-5">
+                <span class="px-3.5 py-1 rounded-full text-xs font-bold border ${roleBadgeStyle}">
+                  ${project.role}
+                </span>
+                <span class="text-xs font-bold tracking-wider uppercase text-slate-400">
+                  ${project.codeName}
+                </span>
+              </div>
+
+              <h3 class="font-serif text-2xl sm:text-[1.7rem] font-bold text-slate-800 dark:text-slate-100 group-hover:text-pastel-pink transition-colors mt-3 leading-snug">
+                ${project.codeName} — ${project.fullName}
+              </h3>
+
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                ${project.description}
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5">
+                ${project.tags.map(tag => `
+                  <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-white/90 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 border border-purple-200/70 dark:border-purple-400/25">
+                    ${tag}
+                  </span>
+                `).join('')}
+              </div>
+
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-pink-600 dark:text-pink-300 group-hover:translate-x-1 transition-transform shrink-0">
+                <span>View Project Details</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderExperienceSection() {
+      const grid = document.getElementById('experience-grid');
+      if (!grid) return;
+
+      grid.innerHTML = organizationsData.map(org => {
+        let posBadgeStyle = 'bg-[#FCEAF3] dark:bg-pink-500/20 text-pink-700 dark:text-pink-300 border-pink-200/90 dark:border-pink-400/30';
+        if (org.accent === 'blue') posBadgeStyle = 'bg-[#E8F4FF] dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 border-sky-200/90 dark:border-sky-400/30';
+        if (org.accent === 'lavender') posBadgeStyle = 'bg-purple-50 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 border-purple-200/90 dark:border-purple-400/30';
+
+        return `
+          <article onclick="openDetailModal('${org.id}')"
+                   class="pearl-card pearl-shimmer pearl-spotlight rounded-[2rem] p-5 sm:p-6 cursor-pointer flex flex-col justify-between group">
+            <div class="pearl-spotlight-glow" aria-hidden="true"></div>
+            <div class="relative z-10">
+              ${buildCardMediaHTML(org)}
+
+              <div class="flex flex-wrap items-center justify-between gap-2 mt-5">
+                <span class="px-3.5 py-1 rounded-full text-xs font-bold border ${posBadgeStyle}">
+                  ${org.position}
+                </span>
+                <i data-lucide="shell" class="w-4 h-4 text-pastel-pink/70"></i>
+              </div>
+
+              <h3 class="font-serif text-2xl sm:text-[1.7rem] font-bold text-slate-800 dark:text-slate-100 group-hover:text-sky-600 dark:group-hover:text-sky-300 transition-colors mt-3 leading-snug">
+                ${org.organization}
+              </h3>
+
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                ${org.description}
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5">
+                ${org.tags.slice(0, 2).map(tag => `
+                  <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-white/90 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 border border-sky-200/70 dark:border-sky-400/25">
+                    ${tag}
+                  </span>
+                `).join('')}
+              </div>
+
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600 dark:text-sky-300 group-hover:translate-x-1 transition-transform shrink-0">
+                <span>View Experience Details</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    /* ==========================================================================
+       7. DETAIL MODAL & STATIC 16:9 GALLERY CAROUSEL
+       ========================================================================== */
+    function openDetailModal(itemId) {
+      const item = findItemById(itemId);
+      if (!item) return;
+
+      activeModalItem = item;
+      activeModalSlideIndex = activeCardSlideIndex[itemId] || 0;
+
+      const isProject = item.type === 'project';
+
+      document.getElementById('modal-badge-row').innerHTML = `
+        <span class="px-3.5 py-1 rounded-full text-xs font-bold ${isProject ? 'bg-[#FCEAF3] dark:bg-pink-500/20 text-pink-700 dark:text-pink-300 border border-pink-200 dark:border-pink-400/30' : 'bg-[#E8F4FF] dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-400/30'}">
+          ${isProject ? item.role : item.position}
+        </span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-50 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-200/80 dark:border-purple-400/30">
+          ${isProject ? 'Project Showcase' : 'Organizational Journey'}
+        </span>
+      `;
+
+      document.getElementById('modal-title').textContent = isProject
+        ? `${item.codeName} — ${item.fullName}`
+        : item.organization;
+
+      document.getElementById('modal-subtitle').textContent = isProject
+        ? `Role: ${item.role}`
+        : `Position: ${item.position}`;
+
+      document.getElementById('modal-overview-heading').textContent = isProject ? 'Project Overview' : 'Experience Overview';
+      document.getElementById('modal-overview-text').textContent = item.overview || item.description;
+
+      document.getElementById('modal-bullets').innerHTML = item.responsibilities.map(r => `
+        <li class="flex items-start gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-gradient-to-r from-pastel-pink to-pastel-blueSky mt-2 shrink-0"></span>
+          <span class="leading-relaxed">${r}</span>
+        </li>
+      `).join('');
+
+      const projectExtra = document.getElementById('modal-project-extra');
+      if (isProject) {
+        projectExtra.classList.remove('hidden');
+        projectExtra.classList.add('grid');
+        document.getElementById('modal-tech-list').innerHTML = (item.technologies || []).map(tech => `
+          <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/90 dark:bg-slate-900/75 text-sky-800 dark:text-sky-200 border border-sky-200 dark:border-sky-400/30">
+            ${tech}
+          </span>
+        `).join('');
+        document.getElementById('modal-link-status').textContent = item.linkInfo;
+      } else {
+        projectExtra.classList.add('hidden');
+        projectExtra.classList.remove('grid');
+      }
+
+      document.getElementById('modal-tags').innerHTML = item.tags.map(t => `
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-pastel-pinkMist/80 dark:bg-pink-500/20 text-pink-700 dark:text-pink-300 border border-pastel-pinkSoft dark:border-pink-400/30">
+          ${t}
+        </span>
+      `).join('');
+
+      renderModalCarousel();
+
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function renderModalCarousel() {
+      if (!activeModalItem) return;
+      const images = getItemImages(activeModalItem);
+      const stage = document.getElementById('modal-carousel-stage');
+      const thumbWrap = document.getElementById('modal-thumbnails');
+      const isProject = activeModalItem.type === 'project';
+      const configPath = isProject
+        ? `STATIC_MEDIA.projects.${activeModalItem.id}`
+        : `STATIC_MEDIA.experience.${activeModalItem.id}`;
+
+      if (images.length === 0) {
+        stage.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-white/90 dark:bg-slate-900/80 text-pastel-pink flex items-center justify-center shadow-sm border border-pastel-pinkSoft dark:border-pink-400/30 mb-3">
+              <i data-lucide="images" class="w-6 h-6"></i>
+            </div>
+            <p class="font-serif text-xl font-bold text-slate-700 dark:text-slate-100">
+              ${isProject ? activeModalItem.codeName : activeModalItem.organization} Gallery
+            </p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md">
+              Add your image file paths inside <code class="px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-800 text-pink-600 dark:text-pink-300">${configPath}</code> in <code class="px-1 py-0.5 rounded bg-white/80 dark:bg-slate-800">index.html</code> to display them here.
+            </p>
+          </div>
+        `;
+        thumbWrap.innerHTML = '';
+        lucide.createIcons();
+        return;
+      }
+
+      activeModalSlideIndex = Math.max(0, Math.min(activeModalSlideIndex, images.length - 1));
+      const activeSrc = images[activeModalSlideIndex];
+
+      stage.innerHTML = `
+        <img src="${activeSrc}" alt="Slide ${activeModalSlideIndex + 1}" class="w-full h-full object-contain bg-slate-900/5 dark:bg-slate-950/40" />
+
+        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-white/90 dark:bg-slate-900/85 backdrop-blur-md text-slate-700 dark:text-slate-200 shadow-sm">
+          Slide ${activeModalSlideIndex + 1} of ${images.length}
+        </span>
+
+        ${images.length > 1 ? `
+          <button type="button"
+                  onclick="stepModalSlide(-1)"
+                  aria-label="Previous Slide"
+                  class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 hover:bg-pastel-pink hover:text-white flex items-center justify-center shadow-md transition-colors">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <button type="button"
+                  onclick="stepModalSlide(1)"
+                  aria-label="Next Slide"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 hover:bg-pastel-pink hover:text-white flex items-center justify-center shadow-md transition-colors">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        ` : ''}
+      `;
+
+      thumbWrap.innerHTML = images.map((src, idx) => `
+        <button type="button"
+                onclick="setModalSlide(${idx})"
+                class="relative w-20 aspect-video rounded-xl overflow-hidden shrink-0 border-2 transition-all ${
+                  idx === activeModalSlideIndex
+                    ? 'border-pastel-pink scale-105 shadow-sm'
+                    : 'border-transparent opacity-65 hover:opacity-100'
+                }">
+          <img src="${src}" alt="" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function stepModalSlide(delta) {
+      if (!activeModalItem) return;
+      const images = getItemImages(activeModalItem);
+      if (images.length <= 1) return;
+      activeModalSlideIndex = (activeModalSlideIndex + delta + images.length) % images.length;
+      renderModalCarousel();
+    }
+
+    function setModalSlide(index) {
+      activeModalSlideIndex = index;
+      renderModalCarousel();
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeModalItem = null;
+    }
+
+    window.addEventListener('click', (e) => {
+      if (e.target.id === 'detail-modal') closeDetailModal();
+    });
+
+    /* ==========================================================================
+       8. HARD SKILLS (8) & SOFT SKILLS (10)
+       ========================================================================== */
+    const hardSkillsList = [
+      {
+        name: 'Web Development',
+        description: 'Creating and developing functional, user-friendly web applications.',
+        icon: 'globe'
+      },
+      {
+        name: 'Mobile Development',
+        description: 'Exploring the development of applications designed for mobile devices.',
+        icon: 'smartphone'
+      },
+      {
+        name: 'Game Development',
+        description: 'Bringing interactive ideas to life through game design and development.',
+        icon: 'gamepad-2'
+      },
+      {
+        name: 'UI/UX Design',
+        description: 'Designing intuitive interfaces and creating meaningful user experiences.',
+        icon: 'layout-template'
+      },
+      {
+        name: 'Software Testing',
+        description: 'Evaluating software functionality to identify issues and maintain quality.',
+        icon: 'shield-check'
+      },
+      {
+        name: 'Data Analysis',
+        description: 'Exploring and interpreting data to discover insights and support decision-making.',
+        icon: 'bar-chart-3'
+      },
+      {
+        name: 'Project Management',
+        description: 'Coordinating tasks, organizing workflows, and keeping projects on track.',
+        icon: 'kanban'
+      },
+      {
+        name: 'Digital Content Creation',
+        description: 'Creating and editing digital content to communicate ideas effectively.',
+        icon: 'clapperboard'
+      }
+    ];
+
+    const softSkillsList = [
+      {
+        name: 'Teamwork & Collaboration',
+        description: 'Working together, sharing ideas, and achieving common goals.',
+        icon: 'users'
+      },
+      {
+        name: 'Leadership',
+        description: 'Taking initiative, supporting others, and helping teams move forward.',
+        icon: 'compass'
+      },
+      {
+        name: 'Communication',
+        description: 'Expressing ideas clearly and building positive connections with others.',
+        icon: 'message-circle-heart'
+      },
+      {
+        name: 'Problem Solving',
+        description: 'Approaching challenges thoughtfully and finding practical solutions.',
+        icon: 'puzzle'
+      },
+      {
+        name: 'Critical Thinking',
+        description: 'Evaluating information and considering different perspectives before making decisions.',
+        icon: 'brain'
+      },
+      {
+        name: 'Adaptability',
+        description: 'Embracing changes and adjusting to new situations.',
+        icon: 'waves'
+      },
+      {
+        name: 'Time Management',
+        description: 'Organizing priorities and managing tasks effectively.',
+        icon: 'clock'
+      },
+      {
+        name: 'Attention to Detail',
+        description: 'Maintaining accuracy and paying attention to the little things.',
+        icon: 'search-check'
+      },
+      {
+        name: 'Creativity',
+        description: 'Exploring fresh ideas and finding different ways to approach things.',
+        icon: 'sparkles'
+      },
+      {
+        name: 'Continuous Learning',
+        description: 'Staying curious, learning from experiences, and seeking opportunities to grow.',
+        icon: 'book-open-check'
+      }
+    ];
+
+    function renderSkillsSection() {
+      const hardGrid = document.getElementById('hard-skills-grid');
+      const softGrid = document.getElementById('soft-skills-grid');
+
+      if (hardGrid) {
+        hardGrid.innerHTML = hardSkillsList.map((skill, idx) => `
+          <div class="rounded-3xl p-5 bg-white/85 dark:bg-slate-900/65 border border-sky-200/80 dark:border-sky-400/25 shadow-2xs hover:-translate-y-1.5 hover:shadow-md hover:border-sky-300 dark:hover:border-sky-400/50 transition-all duration-300 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3.5">
+                <div class="w-10 h-10 rounded-2xl bg-[#E8F4FF] dark:bg-sky-500/20 text-sky-600 dark:text-sky-300 border border-sky-200/80 dark:border-sky-400/30 flex items-center justify-center group-hover:scale-105 group-hover:bg-sky-500 group-hover:text-white transition-all">
+                  <i data-lucide="${skill.icon}" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[11px] font-bold text-sky-600/70 dark:text-sky-300/75">0${idx + 1}</span>
+              </div>
+              <h4 class="text-sm sm:text-[15px] font-bold text-slate-800 dark:text-slate-100 group-hover:text-sky-700 dark:group-hover:text-sky-300 transition-colors">
+                ${skill.name}
+              </h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                ${skill.description}
+              </p>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      if (softGrid) {
+        softGrid.innerHTML = softSkillsList.map((skill, idx) => `
+          <div class="rounded-3xl p-5 bg-white/85 dark:bg-slate-900/65 border border-pink-200/80 dark:border-pink-400/25 shadow-2xs hover:-translate-y-1.5 hover:shadow-md hover:border-pastel-pink dark:hover:border-pink-400/50 transition-all duration-300 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3.5">
+                <div class="w-10 h-10 rounded-2xl bg-[#FCEAF3] dark:bg-pink-500/20 text-pink-500 dark:text-pink-300 border border-pink-200/80 dark:border-pink-400/30 flex items-center justify-center group-hover:scale-105 group-hover:bg-pastel-pink group-hover:text-white transition-all">
+                  <i data-lucide="${skill.icon}" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[11px] font-bold text-pink-500/70 dark:text-pink-300/75">${String(idx + 1).padStart(2, '0')}</span>
+              </div>
+              <h4 class="text-sm sm:text-[15px] font-bold text-slate-800 dark:text-slate-100 group-hover:text-pink-600 dark:group-hover:text-pink-300 transition-colors">
+                ${skill.name}
+              </h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                ${skill.description}
+              </p>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      lucide.createIcons();
+    }
+
+    // Light & Dark Mode Toggle + LocalStorage Persistence
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      try {
+        localStorage.setItem('safira-portfolio-theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+
+      showToast(
+        isDark ? 'Deep Ocean Mode' : 'Pearl Pastel Mode',
+        isDark ? 'Switched to bioluminescent dark theme.' : 'Switched to soft pastel light theme.'
+      );
+      lucide.createIcons();
+    }
+
+    // Mobile Navigation Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    // Copy to Clipboard + Toast Notification
+    function copyText(text, title, desc) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(title, desc);
+      } catch (err) {
+        showToast('Info', text);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    let toastTimeout;
+    function showToast(title, desc) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-desc').textContent = desc;
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    // Interactive Cursor Glow & Tactile Card Pearl Spotlight
+    const cursorGlow = document.getElementById('cursor-glow');
+    window.addEventListener('mousemove', (e) => {
+      if (cursorGlow) {
+        cursorGlow.style.left = `${e.clientX}px`;
+        cursorGlow.style.top = `${e.clientY}px`;
+      }
+      const spotlightCard = e.target.closest('.pearl-spotlight');
+      if (spotlightCard) {
+        const rect = spotlightCard.getBoundingClientRect();
+        spotlightCard.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        spotlightCard.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      }
+    }, { passive: true });
+
+    // Ambient Floating Pearl Bubbles
+    function createAmbientBubbles() {
+      const container = document.getElementById('bubble-container');
+      const count = 12;
+      for (let i = 0; i < count; i++) {
+        const bubble = document.createElement('span');
+        bubble.className = 'pearl-bubble animate-bubble-rise';
+        const size = Math.random() * 14 + 6;
+        bubble.style.width = `${size}px`;
+        bubble.style.height = `${size}px`;
+        bubble.style.left = `${Math.random() * 100}vw`;
+        bubble.style.animationDuration = `${Math.random() * 10 + 12}s`;
+        bubble.style.animationDelay = `${Math.random() * 10}s`;
+        container.appendChild(bubble);
+      }
+    }
+
+    // Smooth Scroll-Reveal Entrance Observer
+    function initScrollReveal() {
+      const revealEls = document.querySelectorAll('.reveal-on-scroll');
+      if (!('IntersectionObserver' in window)) {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.14,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      revealEls.forEach(el => observer.observe(el));
+    }
+
+    // Active Navigation Pearl Dot ("Buletan") on Click & Scroll
+    function setActiveNav(sectionId) {
+      const navLinks = document.querySelectorAll('.nav-pearl-link');
+      navLinks.forEach(link => {
+        if (link.dataset.nav === sectionId) {
+          link.classList.add('is-active');
+        } else {
+          link.classList.remove('is-active');
+        }
+      });
+    }
+
+    function initNavScrollSpy() {
+      const sectionIds = ['about', 'projects', 'experience', 'skills', 'contact'];
+      const sections = sectionIds
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+
+      window.addEventListener('scroll', () => {
+        const scrollPos = window.scrollY + 180;
+        let currentSection = 'hero';
+
+        for (const section of sections) {
+          if (scrollPos >= section.offsetTop) {
+            currentSection = section.id;
+          }
+        }
+        setActiveNav(currentSection);
+      }, { passive: true });
+    }
+
+    // Initialize on Page Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderStaticPortraits();
+      renderProjectsSection();
+      renderExperienceSection();
+      renderSkillsSection();
+      createAmbientBubbles();
+      initScrollReveal();
+      initNavScrollSpy();
+      initTypewriter();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
