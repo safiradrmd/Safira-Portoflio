@@ -1392,9 +1392,9 @@
             <div id="modal-tech-list" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <div class="p-4 rounded-2xl bg-[#FCEAF3]/70 dark:bg-pink-500/15 border border-pink-200/80 dark:border-pink-400/25 flex flex-col justify-between">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-pink-700 dark:text-pink-300 block mb-1.5">GitHub / Demo Access</span>
-            <p id="modal-link-status" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+          <div class="p-4 rounded-2xl bg-[#FCEAF3]/70 dark:bg-pink-500/15 border border-pink-200/80 dark:border-pink-400/25 flex flex-col items-start gap-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-pink-700 dark:text-pink-300 block mb-1.5">Link Project</span>
+            <a id="modal-link-status" target="_blank" rel="noopener noreferrer" class="inline-flex self-start items-center rounded-xl px-4 py-2.5 bg-white/80 dark:bg-slate-900/60 border border-pink-200/80 dark:border-pink-400/25 shadow-sm text-sm font-semibold text-pink-700 dark:text-pink-300 transition-colors hover:bg-pastel-pink hover:border-pastel-pink hover:text-white"></a>
           </div>
         </div>
       </div>
@@ -1554,6 +1554,7 @@
         ],
         tags: ['Frontend Development', 'API Integration'],
         technologies: ['Frontend Interface Development', 'REST API Integration'],
+        linkUrl: 'https://simhaji.vercel.app/',
         linkInfo: 'Private institutional repository — detailed walkthrough available upon request.'
       },
       {
@@ -1573,6 +1574,7 @@
         ],
         tags: ['Project Management', 'Quality Assurance'],
         technologies: ['Project Coordination', 'Functional Software Testing', 'Bug Documentation'],
+        linkUrl: 'https://nirwasitatantra.kemenlh.go.id/',
         linkInfo: 'Institutional system project — documentation and testing insights available upon request.'
       }
     ];
@@ -1885,7 +1887,9 @@
             ${tech}
           </span>
         `).join('');
-        document.getElementById('modal-link-status').textContent = item.linkInfo;
+        const projectLink = document.getElementById('modal-link-status');
+        projectLink.href = item.linkUrl;
+        projectLink.textContent = 'Visit Project ↗';
       } else {
         projectExtra.classList.add('hidden');
         projectExtra.classList.remove('grid');
